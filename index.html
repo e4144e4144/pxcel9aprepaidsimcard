@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel 9a データ通信（SIM）初期設定</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3350;
+    --accent: #4f8ef7;
+    --accent2: #f7c94f;
+    --danger: #f7564f;
+    --text: #e8eaf6;
+    --text-muted: #8890b0;
+    --success: #4fcf8e;
+    --step-line: #2e3350;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #1a2340 0%, #0f1117 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(247,201,79,0.12);
+    border: 1px solid rgba(247,201,79,0.35);
+    color: var(--accent2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .badge::before { content: '⚠'; font-size: 12px; }
+
+  .hero h1 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 span {
+    color: var(--accent);
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* Callout */
+  .callout {
+    margin: 16px 16px 0;
+    background: rgba(247,86,79,0.08);
+    border: 1px solid rgba(247,86,79,0.3);
+    border-left: 3px solid var(--danger);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #f7c4c2;
+  }
+  .callout strong { color: var(--danger); }
+
+  /* Section */
+  .section {
+    margin: 20px 16px 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag-important {
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--danger);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Steps card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .step {
+    display: flex;
+    gap: 12px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    transition: background 0.15s;
+  }
+  .step:last-child { border-bottom: none; }
+  .step:active { background: var(--surface2); }
+
+  .step-num {
+    width: 22px; height: 22px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-content {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .step-content strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* Path breadcrumb */
+  .path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .path-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .path-arrow { color: var(--text-muted); font-size: 11px; }
+
+  /* Code/tag highlight */
+  .code {
+    background: rgba(79,142,247,0.15);
+    border: 1px solid rgba(79,142,247,0.3);
+    color: var(--accent);
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* Icon step */
+  .icon-step {
+    font-size: 18px;
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+    margin-top: 1px;
+  }
+
+  /* Important highlight step */
+  .step.highlight {
+    background: rgba(247,201,79,0.05);
+    border-color: rgba(247,201,79,0.2);
+  }
+  .step.highlight .step-num {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  /* Note */
+  .note {
+    margin: 16px 16px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--text-muted);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .note strong { color: var(--text); }
+
+  /* Contact */
+  .contact {
+    margin: 16px 16px 0;
+    background: rgba(79,207,142,0.07);
+    border: 1px solid rgba(79,207,142,0.25);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: #a8e8c8;
+  }
+  .contact-icon { font-size: 20px; flex-shrink: 0; }
+  .contact strong { color: var(--success); display: block; margin-bottom: 3px; font-size: 14px; }
+
+  /* Progress bar decoration */
+  .progress-dots {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin: 24px 0 0;
+    padding-bottom: 4px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .dot.active { background: var(--accent); }
+
+  /* Divider label */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 16px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="badge">重要：初回設定必須</div>
+  <h1>Pixel 9a<br><span>データ通信（SIM）</span>初期設定</h1>
+  <p>業務用携帯とプリペイドSIMが届いたら、<br>以下の手順で開通設定を行ってください。</p>
+</div>
+
+<!-- Warning callout -->
+<div class="callout">
+  <strong>⚠ 注意：</strong>通常のAPN設定だけでは通信が始まらない場合があります。<strong>手順2の「APNタイプ」変更</strong>を必ず行ってください。
+</div>
+
+<!-- Section 1 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">APN設定画面を開く</div>
+  </div>
+  <div class="card">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        設定アプリを開き、以下の順に進む
+        <div class="path">
+          <span class="path-item">⚙ 設定</span>
+          <span class="path-arrow">›</span>
+          <span class="path-item">ネットワークとインターネット</span>
+          <span class="path-arrow">›</span>
+          <span class="path-item">SIM</span>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        使用するSIMを選択し、画面一番下の<br>
+        <strong>「アクセスポイント名」</strong>をタップ
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        右上の <strong>「＋」</strong> をタップし、同封の説明書通りに<strong>「名前」</strong>と<strong>「APN」</strong>を入力
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 2 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">
+      「APNタイプ」の編集
+      <span class="tag-important">重要！</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="step highlight">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        設定項目を下にスクロールし、<br><strong>「APNタイプ」</strong>をタップ
+      </div>
+    </div>
+    <div class="step highlight">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <span class="code">ia</span> という項目に<strong>チェックを入れる</strong><br>
+        <span style="color:var(--text-muted);font-size:13px">または直接 <span class="code">ia</span> を末尾に追記する</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 3 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">保存と再起動</div>
+  </div>
+  <div class="card">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        右上の <strong>「︙（三点リーダー）」</strong> から<br><strong>「保存」</strong>をタップ
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        作成したAPNの<strong>右横のチェック</strong>をオンにする
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>「機内モード」をオン→オフ</strong> に切り替えるか、本体を<strong>再起動</strong>する
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Note -->
+<div class="note">
+  上記の手順後、アンテナピクト（電波マーク）が立たない、または通信できない場合は…
+</div>
+
+<!-- Contact -->
+<div class="contact">
+  <div class="contact-icon">✉️</div>
+  <div>
+    <strong>至急メールにてご連絡ください</strong>
+    担当者が確認次第、対応いたします。<br><br>
+    <span style="color:var(--text-muted);font-size:12px">担当</span><br>
+    <strong style="color:var(--text);font-size:15px">梅田</strong><br>
+    <a href="mailto:kumeda@google.com" style="color:var(--success);font-size:13px;text-decoration:none;border-bottom:1px solid rgba(79,207,142,0.4);">kumeda@google.com</a>
+  </div>
+</div>
+
+<div class="progress-dots">
+  <div class="dot active"></div>
+  <div class="dot active"></div>
+  <div class="dot active"></div>
+  <div class="dot"></div>
+</div>
+
+</body>
+</html>
